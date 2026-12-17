@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CursorTrail } from '@/src/components/CursorTrail'
+import { CursorTrail } from '@/components/CursorTrail'
 import { Footer } from '@/src/components/Footer'
 import { Navbar } from '@/src/components/Navbar'
 import { site } from '@/src/config/site'

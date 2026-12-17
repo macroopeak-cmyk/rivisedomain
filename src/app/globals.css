@@ -325,3 +325,23 @@ body { font-family: var(--font-manrope), Arial, sans-serif; font-size: 15px; }
 .join .button-primary { cursor: pointer; }
 @keyframes enter { from { opacity: 0; translate: 0 16px; } }
 @media (prefers-reduced-motion: reduce) { .join li { animation: none; } }
+
+.snowfall { position: fixed; z-index: 40; inset: 0; overflow: hidden; pointer-events: none; }
+.snowflake { position: absolute; top: -12px; border-radius: 50%; background: #f4f4f5; box-shadow: 0 0 6px #f4f4f580; animation: snowfall-drift linear infinite; }
+@keyframes snowfall-drift {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--snow-drift), calc(100vh + 24px), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}
+
+.snowfall { position: fixed; z-index: 40; inset: 0; overflow: hidden; pointer-events: none; }
+.snowflake { position: absolute; top: -12px; border-radius: 50%; background: #f4f4f5; box-shadow: 0 0 6px #f4f4f580; animation: snowfall-drift linear infinite; }
+@keyframes snowfall-drift {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--snow-drift), calc(100vh + 24px), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}
