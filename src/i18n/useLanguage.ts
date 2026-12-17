@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { languages, type LanguageCode } from '@/src/i18n/translations'
 
 export function useLanguage() {
-  const [language, setLanguage] = useState<LanguageCode>('en')
+  const [language, setLanguage] = useState<LanguageCode>('ru')
 
   useEffect(() => {
     try {
