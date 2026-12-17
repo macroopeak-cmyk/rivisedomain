@@ -209,3 +209,88 @@ button { color: inherit; font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ===== GLASS THEME ===== */
+:root {
+  --avatar: url('/avatar.png'); /* ваша картинка: public/avatar.png */
+  --glass: linear-gradient(150deg, #ffffff0e, #ffffff04 45%, #ffffff02);
+  --glass-line: #ffffff17;
+  --glass-shadow: inset 0 1px 0 #ffffff14, 0 24px 60px #0006;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* фон: тусклые пятна света, которые медленно плывут */
+.site-shell { position: relative; isolation: isolate; overflow: clip; }
+.site-shell::before, .site-shell::after { content: ''; position: fixed; z-index: -1; width: 70vmax; height: 70vmax; border-radius: 50%; pointer-events: none; }
+.site-shell::before { top: -28vmax; left: -22vmax; background: radial-gradient(circle, #10b98130, transparent 65%); animation: drift 24s ease-in-out infinite alternate; }
+.site-shell::after { right: -26vmax; bottom: -30vmax; background: radial-gradient(circle, #8b5cf62e, transparent 65%); animation: drift 30s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(14vmax, 10vmax) scale(1.18); } }
+
+/* стеклянная плавающая шапка */
+.site-header { position: sticky; top: 12px; z-index: 20; height: 64px; margin-top: 12px; padding: 0 18px; border: 1px solid var(--glass-line); border-radius: 18px; background: #0e0e12a6; box-shadow: var(--glass-shadow); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+section[id] { scroll-margin-top: 92px; }
+.nav-links > a { position: relative; padding-block: 6px; }
+.nav-links > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #10b981; transform: scaleX(0); transition: transform .45s var(--ease); }
+.nav-links > a:hover::after { transform: scaleX(1); }
+.language-menu { background: #111116f2; border-color: var(--glass-line); border-radius: 14px; }
+
+/* стеклянные поверхности */
+.server-panel, .owner-portrait, .template-card, .step-item, .owner-links > a, .whitelist-cta {
+  position: relative; overflow: hidden; border: 1px solid var(--glass-line); border-radius: 18px;
+  background: var(--glass); box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px) saturate(130%); -webkit-backdrop-filter: blur(16px) saturate(130%);
+  transition: translate .5s var(--ease), border-color .4s, box-shadow .5s;
+}
+.server-panel:hover, .owner-portrait:hover, .template-card:hover, .step-item:hover, .owner-links > a:hover { translate: 0 -4px; border-color: #ffffff30; }
+.owner-links > a:hover, .step-item:hover { background: #ffffff0b; }
+
+/* мягкий блик за курсором */
+.server-panel::before, .owner-portrait::before, .template-card::before, .step-item::before, .owner-links > a::before, .whitelist-cta::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #ffffff14, transparent 70%);
+}
+.server-panel:hover::before, .owner-portrait:hover::before, .template-card:hover::before, .step-item:hover::before, .owner-links > a:hover::before, .whitelist-cta:hover::before { opacity: 1; }
+
+/* структура */
+.hero-section, .owner-section { border-bottom-color: #ffffff0d; }
+.whitelist-section { background: transparent; }
+.steps-list { gap: 12px; }
+.step-item { padding: 18px 16px; }
+.template-head, .template-question, .owner-identity, .site-footer { border-color: #ffffff12; }
+.whitelist-cta { padding: 24px 26px; }
+
+/* кнопки: стеклянный перелив */
+.button-primary, .header-discord, .template-copy { position: relative; overflow: hidden; border-radius: 12px; }
+.button-primary { background: linear-gradient(135deg, #10b981d9, #0f9f72bf); border-color: #6ee7b766; box-shadow: inset 0 1px 0 #ffffff45; }
+.button-primary::after, .header-discord::after, .template-copy::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, #ffffff40 50%, transparent 65%); transform: translateX(-110%); transition: transform .8s var(--ease); }
+.button-primary:hover::after, .header-discord:hover::after, .template-copy:hover::after { transform: translateX(110%); }
+
+/* картинка вместо R (если файла нет, останется R) */
+.brand-mark, .portrait-emblem > span, .avatar-monogram { position: relative; overflow: hidden; }
+.brand-mark::after, .portrait-emblem > span::after, .avatar-monogram::after { content: ''; position: absolute; inset: 0; background: var(--avatar) center / cover no-repeat; }
+.brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+.avatar-monogram { width: 44px; height: 44px; border-radius: 50%; }
+.portrait-emblem { width: 240px; height: 240px; }
+.portrait-emblem > span { width: 150px; height: 150px; border-radius: 40px; border-color: #ffffff30; box-shadow: 0 0 70px #10b98133, inset 0 1px 0 #ffffff30; animation: float 7s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -10px; } }
+.orbit-one { animation: spin 26s linear infinite; }
+.orbit-two { animation: spin 34s linear infinite reverse; }
+@keyframes spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+.eyebrow-dot, .online-indicator > span { animation: pulse 2.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; scale: .8; } }
+
+/* подвал появляется при прокрутке */
+@supports (animation-timeline: view()) {
+  .footer-inner { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  @keyframes rise { from { opacity: 0; translate: 0 18px; } }
+}
+
+@media (max-width: 680px) {
+  .site-header { top: 8px; height: 60px; padding: 0 12px; }
+  .nav-links { background: #111116f7; border-radius: 14px; }
+  .hero-section { padding-inline: 2px; }
+  .owner-portrait { min-height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell::before, .site-shell::after, .footer-inner, .portrait-emblem > span, .emblem-orbit { animation: none !important; }
+}
